@@ -1,0 +1,156 @@
+--===================================
+-- tphuoc script | UI Demo (Safe)
+-- Author: tphuoc
+--===================================
+
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local PlayerGui = player:WaitForChild("PlayerGui")
+
+-- Xóa UI cũ
+if PlayerGui:FindFirstChild("tphuoc_script") then
+	PlayerGui.tphuoc_script:Destroy()
+end
+
+-- Tạo ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "tphuoc_script"
+gui.Parent = PlayerGui
+gui.ResetOnSpawn = false
+
+-- Main Frame
+local main = Instance.new("Frame", gui)
+main.Size = UDim2.new(0, 420, 0, 280)
+main.Position = UDim2.new(0.5, -210, 0.5, -140)
+main.BackgroundColor3 = Color3.fromRGB(25,25,25)
+main.BorderSizePixel = 0
+main.Active = true
+main.Draggable = true
+
+-- Title
+local title = Instance.new("TextLabel", main)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(35,35,35)
+title.Text = "tphuoc script | UI Demo"
+title.TextColor3 = Color3.fromRGB(0,255,170)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 16
+
+-- Tabs
+local tabs = Instance.new("Frame", main)
+tabs.Position = UDim2.new(0, 0, 0, 40)
+tabs.Size = UDim2.new(0, 120, 1, -40)
+tabs.BackgroundColor3 = Color3.fromRGB(30,30,30)
+
+local pages = Instance.new("Folder", main)
+
+-- Hàm tạo Page
+local function createPage(name)
+	local page = Instance.new("Frame", pages)
+	page.Name = name
+	page.Position = UDim2.new(0, 130, 0, 50)
+	page.Size = UDim2.new(0, 270, 0, 210)
+	page.BackgroundTransparency = 1
+	page.Visible = false
+	return page
+end
+
+-- Hàm tạo Tab Button
+local function createTab(text, page)
+	local btn = Instance.new("TextButton", tabs)
+	btn.Size = UDim2.new(1, 0, 0, 40)
+	btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+	btn.Text = text
+	btn.TextColor3 = Color3.new(1,1,1)
+	btn.Font = Enum.Font.Gotham
+	btn.TextSize = 14
+
+	btn.MouseButton1Click:Connect(function()
+		for _,p in pairs(pages:GetChildren()) do
+			p.Visible = false
+		end
+		page.Visible = true
+	end)
+end
+
+-- Tạo Pages
+local home = createPage("Home")
+local playerPage = createPage("Player")
+local visual = createPage("Visual")
+local settings = createPage("Settings")
+
+-- Tabs
+createTab("Home", home)
+createTab("Player", playerPage)
+createTab("Visual", visual)
+createTab("Settings", settings)
+
+home.Visible = true
+
+-- HOME CONTENT
+local homeText = Instance.new("TextLabel", home)
+homeText.Size = UDim2.new(1,0,1,0)
+homeText.BackgroundTransparency = 1
+homeText.TextWrapped = true
+homeText.Text = "Chào mừng bạn đến với tphuoc script\n\nĐây là UI Demo an toàn\nDùng để học & phát triển script Roblox"
+homeText.TextColor3 = Color3.fromRGB(200,200,200)
+homeText.Font = Enum.Font.Gotham
+homeText.TextSize = 14
+
+-- PLAYER CONTENT
+local speedBtn = Instance.new("TextButton", playerPage)
+speedBtn.Size = UDim2.new(0,200,0,40)
+speedBtn.Position = UDim2.new(0,35,0,30)
+speedBtn.Text = "Toggle Speed (Demo)"
+speedBtn.BackgroundColor3 = Color3.fromRGB(50,50,50)
+speedBtn.TextColor3 = Color3.new(1,1,1)
+
+local speedOn = false
+speedBtn.MouseButton1Click:Connect(function()
+	local hum = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	if hum then
+		speedOn = not speedOn
+		hum.WalkSpeed = speedOn and 30 or 16
+		speedBtn.Text = speedOn and "Speed: ON" or "Speed: OFF"
+	end
+end)
+
+-- VISUAL CONTENT
+local nameToggle = Instance.new("TextButton", visual)
+nameToggle.Size = UDim2.new(0,200,0,40)
+nameToggle.Position = UDim2.new(0,35,0,30)
+nameToggle.Text = "Hiện tên nhân vật"
+nameToggle.BackgroundColor3 = Color3.fromRGB(50,50,50)
+nameToggle.TextColor3 = Color3.new(1,1,1)
+
+local nameOn = false
+nameToggle.MouseButton1Click:Connect(function()
+	nameOn = not nameOn
+	if nameOn then
+		local tag = Instance.new("BillboardGui", player.Character.Head)
+		tag.Name = "NameTag"
+		tag.Size = UDim2.new(0,100,0,40)
+		tag.AlwaysOnTop = true
+		local txt = Instance.new("TextLabel", tag)
+		txt.Size = UDim2.new(1,0,1,0)
+		txt.BackgroundTransparency = 1
+		txt.Text = player.Name
+		txt.TextColor3 = Color3.fromRGB(0,255,170)
+	else
+		if player.Character and player.Character.Head:FindFirstChild("NameTag") then
+			player.Character.Head.NameTag:Destroy()
+		end
+	end
+end)
+
+-- SETTINGS
+local resetBtn = Instance.new("TextButton", settings)
+resetBtn.Size = UDim2.new(0,200,0,40)
+resetBtn.Position = UDim2.new(0,35,0,30)
+resetBtn.Text = "Đóng UI"
+resetBtn.BackgroundColor3 = Color3.fromRGB(120,40,40)
+resetBtn.TextColor3 = Color3.new(1,1,1)
+
+resetBtn.MouseButton1Click:Connect(function()
+	gui:Destroy()
+end)
